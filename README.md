@@ -48,8 +48,6 @@ An interactive whiteboard application built with **React**, **TypeScript**, **Vi
 
 ## 📁 Project Structure
 
-## 📁 Project Structure
-
 ```text
 realtime-drawing-canvas/
 │
