@@ -1,75 +1,126 @@
-# React + TypeScript + Vite
+# 🎨 Real-Time Drawing Canvas
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An interactive whiteboard application built with **React**, **TypeScript**, **Vite**, and **HTML5 Canvas**. The application provides a smooth drawing experience with multiple drawing tools, editing capabilities, and an intuitive user interface.
 
-Currently, two official plugins are available:
+## 🚀 Live Demo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+🔗 https://your-vercel-link.vercel.app
 
-## React Compiler
+## 📂 GitHub Repository
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+🔗[ https://github.com/your-username/flam-realtime-canvas](https://flam-realtime-canvas.vercel.app/)
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## ✨ Features
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- ✏️ Pencil Tool
+- ⬜ Rectangle Tool
+- ⚪ Circle Tool
+- 📏 Line Tool
+- ➡️ Arrow Tool
+- 🎯 Shape Selection
+- ✋ Move Shapes
+- 📐 Resize Shapes
+- 🗑️ Delete Shapes
+- ↩️ Undo & Redo
+- 🎨 Color Picker
+- 🖌️ Stroke Width Control
+- 🔍 Zoom
+- ✋ Pan Canvas
+- 🌍 Infinite Canvas
+- 📤 Export Canvas (PNG/PDF)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|------------|---------|
+| React | UI Development |
+| TypeScript | Type Safety |
+| Vite | Build Tool |
+| HTML5 Canvas | Drawing Engine |
+| Zustand | State Management |
+| CSS | Styling |
+
+---
+
+## 📁 Project Structure
 
 ```
+src/
+│── components/
+│   ├── canvas/
+│   └── toolbar/
+│
+│── store/
+│
+│── types/
+│
+│── utils/
+│
+│── App.tsx
+│── main.tsx
+```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## ⚙️ Installation
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Clone the repository:
+
+```bash
+git clone https://github.com/your-username/flam-realtime-canvas.git
+```
+
+Go to the project folder:
+
+```bash
+cd flam-realtime-canvas
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+---
+
+## 📦 Build for Production
+
+```bash
+npm run build
+```
+
+---
+
+## 📸 Screenshots
+
+### Home
+
+<img width="1918" height="966" alt="image" src="https://github.com/user-attachments/assets/471fe684-0eff-4f81-a756-09075f38277c" />
+
+
+## 🎯 Future Improvements
+
+- Real-time collaboration
+- Text Tool
+- Keyboard shortcuts
+- Auto Save
+- Save & Load Whiteboards
+- Mobile Support
+
+---
+
+
+This project is developed for learning and portfolio purposes.
 
 ```
