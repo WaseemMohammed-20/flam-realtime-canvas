@@ -2,6 +2,7 @@ import Navbar from "../navbar/Navbar";
 import Sidebar from "../sidebar/Sidebar";
 import Toolbar from "../toolbar/Toolbar";
 import Canvas from "../canvas/Canvas";
+import CollaborationOverlay from "../canvas/CollaborationOverlay";
 
 const Layout = () => {
   return (
@@ -12,6 +13,7 @@ const Layout = () => {
         <Sidebar />
         <Toolbar />
         <Canvas />
+        <CollaborationOverlay />
       </div>
     </div>
   );
