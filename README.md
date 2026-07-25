@@ -1,39 +1,39 @@
-# 🎨 Real-Time Drawing Canvas
+#  Real-Time Drawing Canvas
 
 An interactive whiteboard application built with **React**, **TypeScript**, **Vite**, and **HTML5 Canvas**. The application provides a smooth drawing experience with multiple drawing tools, editing capabilities, and an intuitive user interface.
 
-## 🚀 Live Demo
+##  Live Demo
 
 🔗 [https://your-vercel-link.vercel.app](https://vercel.com/waseemmohammed969-1962s-projects/flam-realtime-canvas/AaDDhLy7DmCM5Q4Yumz8JaotGhsy)
 
-## 📂 GitHub Repository
+##  GitHub Repository
 
 🔗[ https://github.com/your-username/flam-realtime-canvas](https://flam-realtime-canvas.vercel.app/)
 
 ---
 
-## ✨ Features
+##  Features
 
-- ✏️ Pencil Tool
-- ⬜ Rectangle Tool
-- ⚪ Circle Tool
-- 📏 Line Tool
-- ➡️ Arrow Tool
-- 🎯 Shape Selection
-- ✋ Move Shapes
-- 📐 Resize Shapes
-- 🗑️ Delete Shapes
-- ↩️ Undo & Redo
-- 🎨 Color Picker
-- 🖌️ Stroke Width Control
-- 🔍 Zoom
-- ✋ Pan Canvas
-- 🌍 Infinite Canvas
-- 📤 Export Canvas (PNG/PDF)
+-  Pencil Tool
+- Rectangle Tool
+- Circle Tool
+- Line Tool
+- Arrow Tool
+- Shape Selection
+- Move Shapes
+- Resize Shapes
+- Delete Shapes
+- Undo & Redo
+- Color Picker
+- Stroke Width Control
+- Zoom
+- Pan Canvas
+-  Infinite Canvas
+- Export Canvas (PNG/PDF)
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Technology | Purpose |
 |------------|---------|
@@ -46,7 +46,7 @@ An interactive whiteboard application built with **React**, **TypeScript**, **Vi
 
 ---
 
-## 📁 Project Structure
+##  Project Structure
 
 ```text
 realtime-drawing-canvas/
@@ -121,7 +121,7 @@ realtime-drawing-canvas/
 └── LICENSE
 ```
 
-## ⚙️ Installation
+## Installation
 
 Clone the repository:
 
@@ -149,7 +149,7 @@ npm run dev
 
 ---
 
-## 📦 Build for Production
+##  Build for Production
 
 ```bash
 npm run build
@@ -164,7 +164,7 @@ npm run build
 <img width="1918" height="966" alt="image" src="https://github.com/user-attachments/assets/471fe684-0eff-4f81-a756-09075f38277c" />
 
 
-## 🎯 Future Improvements
+##  Future Improvements
 
 - Real-time collaboration
 - Text Tool
