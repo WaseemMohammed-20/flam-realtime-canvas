@@ -48,23 +48,80 @@ An interactive whiteboard application built with **React**, **TypeScript**, **Vi
 
 ## 📁 Project Structure
 
-```
-src/
-│── components/
-│   ├── canvas/
-│   └── toolbar/
-│
-│── store/
-│
-│── types/
-│
-│── utils/
-│
-│── App.tsx
-│── main.tsx
-```
+## 📁 Project Structure
 
----
+```text
+realtime-drawing-canvas/
+│
+├── public/
+│   ├── favicon.ico
+│   ├── screenshots/
+│   │   ├── home.png
+│   │   ├── drawing.png
+│   │   └── export.png
+│   └── assets/
+│
+├── src/
+│   │
+│   ├── assets/
+│   │   ├── icons/
+│   │   ├── images/
+│   │   └── logo.svg
+│   │
+│   ├── components/
+│   │   ├── canvas/
+│   │   │   ├── Canvas.tsx
+│   │   │   ├── CanvasRenderer.ts
+│   │   │   ├── CanvasToolbar.tsx
+│   │   │   └── CanvasUtils.ts
+│   │   │
+│   │   ├── toolbar/
+│   │   │   ├── Toolbar.tsx
+│   │   │   ├── ColorPicker.tsx
+│   │   │   ├── StrokeSelector.tsx
+│   │   │   └── ToolButton.tsx
+│   │   │
+│   │   ├── sidebar/
+│   │   │   └── Sidebar.tsx
+│   │   │
+│   │   └── common/
+│   │       ├── Button.tsx
+│   │       ├── Modal.tsx
+│   │       └── Loader.tsx
+│   │
+│   ├── store/
+│   │   └── canvasStore.ts
+│   │
+│   ├── hooks/
+│   │   ├── useCanvas.ts
+│   │   ├── useHistory.ts
+│   │   └── useKeyboard.ts
+│   │
+│   ├── types/
+│   │   └── canvas.ts
+│   │
+│   ├── utils/
+│   │   ├── generateId.ts
+│   │   ├── geometry.ts
+│   │   ├── hitTest.ts
+│   │   ├── exportCanvas.ts
+│   │   └── constants.ts
+│   │
+│   ├── styles/
+│   │   └── globals.css
+│   │
+│   ├── App.tsx
+│   ├── main.tsx
+│   └── vite-env.d.ts
+│
+├── .gitignore
+├── package.json
+├── package-lock.json
+├── tsconfig.json
+├── vite.config.ts
+├── README.md
+└── LICENSE
+```
 
 ## ⚙️ Installation
 
