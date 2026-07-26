@@ -31,8 +31,6 @@ An interactive whiteboard application built with **React**, **TypeScript**, **Vi
 -  Infinite Canvas
 - Export Canvas (PNG/PDF)
 
----
-
 ## Tech Stack
 
 | Technology | Purpose |
@@ -44,7 +42,6 @@ An interactive whiteboard application built with **React**, **TypeScript**, **Vi
 | Zustand | State Management |
 | CSS | Styling |
 
----
 
 ##  Project Structure
 
