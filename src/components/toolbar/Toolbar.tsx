@@ -1,22 +1,22 @@
 import {
-  MousePointer2,
-  Pencil,
-  Square,
   Circle,
-  Slash,
-  MoveRight,
-  Eraser,
-  Trash2,
   Download,
-  Share2,
+  Eraser,
+  MoveRight,
+  MousePointer2,
   Palette,
+  Pencil,
+  Share2,
+  Slash,
   SlidersHorizontal,
   Sparkles,
+  Square,
+  Trash2,
 } from "lucide-react";
+import { useEffect, useState } from "react";
+import { connectCollaboration, disconnectCollaboration, sendCursor } from "../../services/collaboration";
 import { useCanvasStore } from "../../store/canvasStore";
 import { exportCanvasAsPdf, exportCanvasAsPng } from "../../utils/export";
-import { connectCollaboration, disconnectCollaboration, sendCursor } from "../../services/collaboration";
-import { useEffect, useState } from "react";
 import { ActionButton, GlassPanel } from "../ui/GlassPanel";
 
 const Toolbar = () => {
@@ -104,12 +104,12 @@ const Toolbar = () => {
 
   return (
     <div className="absolute left-4 top-24 z-50 w-[290px] sm:left-6">
-      <GlassPanel className="flex flex-col gap-3 p-3 shadow-[0_30px_80px_rgba(2,8,23,0.5)]" onMouseMove={handleCursorMove}>
-        <div className="flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-3 py-2">
-          <Sparkles size={16} className="text-blue-300" />
+      <GlassPanel className="flex flex-col gap-3 p-3 shadow-[0_18px_50px_rgba(15,23,42,0.08)]" onMouseMove={handleCursorMove}>
+        <div className="flex items-center gap-2 rounded-2xl border border-slate-200 bg-slate-50 px-3 py-2">
+          <Sparkles size={16} className="text-[#2563EB]" />
           <div>
-            <p className="text-sm font-semibold text-slate-100">Tools</p>
-            <p className="text-[11px] text-slate-400">Precision drawing controls</p>
+            <p className="text-sm font-semibold text-slate-900">Tools</p>
+            <p className="text-[11px] text-slate-500">Precision drawing controls</p>
           </div>
         </div>
 
@@ -132,8 +132,8 @@ const Toolbar = () => {
           })}
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-slate-950/50 p-3">
-          <div className="mb-2 flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-slate-400">
+        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3">
+          <div className="mb-2 flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-slate-500">
             <Palette size={14} />
             Style
           </div>
@@ -142,18 +142,18 @@ const Toolbar = () => {
               type="color"
               value={selectedColor}
               onChange={handleColorChange}
-              className="h-9 w-9 cursor-pointer rounded-xl border border-white/10 bg-transparent p-0"
+              className="h-9 w-9 cursor-pointer rounded-xl border border-slate-200 bg-transparent p-0"
               aria-label="Choose color"
             />
-            <label className="flex flex-1 items-center gap-2 rounded-xl border border-white/10 bg-slate-900/70 px-2 py-2 text-xs text-slate-300">
+            <label className="flex flex-1 items-center gap-2 rounded-xl border border-slate-200 bg-white px-2 py-2 text-xs text-slate-600">
               <SlidersHorizontal size={14} />
               <select
                 value={selectedWidth}
                 onChange={handleWidthChange}
-                className="w-full rounded-lg bg-transparent px-1 py-1 text-slate-100 outline-none"
+                className="w-full rounded-lg bg-transparent px-1 py-1 text-slate-700 outline-none"
               >
                 {[1, 2, 4, 6, 8, 10].map((width) => (
-                  <option key={width} value={width} className="bg-slate-900 text-slate-100">
+                  <option key={width} value={width} className="bg-white text-slate-700">
                     {width}px
                   </option>
                 ))}
@@ -162,14 +162,14 @@ const Toolbar = () => {
           </div>
         </div>
 
-        <div className="space-y-2 rounded-2xl border border-white/10 bg-slate-950/50 p-3 text-xs text-slate-300">
+        <div className="space-y-2 rounded-2xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-600">
           <label className="flex flex-col gap-1">
             <span className="text-[11px] uppercase tracking-[0.24em] text-slate-500">Room</span>
-            <input value={roomId} onChange={(event) => setRoomId(event.target.value)} className="rounded-xl border border-white/10 bg-slate-900/80 px-2.5 py-2 text-slate-100 outline-none" />
+            <input value={roomId} onChange={(event) => setRoomId(event.target.value)} className="rounded-xl border border-slate-200 bg-white px-2.5 py-2 text-slate-700 outline-none" />
           </label>
           <label className="flex flex-col gap-1">
             <span className="text-[11px] uppercase tracking-[0.24em] text-slate-500">Name</span>
-            <input value={userName} onChange={(event) => setUserName(event.target.value)} className="rounded-xl border border-white/10 bg-slate-900/80 px-2.5 py-2 text-slate-100 outline-none" />
+            <input value={userName} onChange={(event) => setUserName(event.target.value)} className="rounded-xl border border-slate-200 bg-white px-2.5 py-2 text-slate-700 outline-none" />
           </label>
         </div>
 
@@ -191,9 +191,9 @@ const Toolbar = () => {
           </ActionButton>
         </div>
 
-        <div className="flex items-center gap-2 rounded-2xl border border-white/10 bg-slate-950/50 px-3 py-2 text-xs text-slate-300">
-          <span className="text-slate-400">Background</span>
-          <select value={exportBackground} onChange={(event) => setExportBackground(event.target.value)} className="flex-1 rounded-lg border border-white/10 bg-slate-900/80 px-2 py-1 text-slate-100 outline-none">
+        <div className="flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-600">
+          <span className="text-slate-500">Background</span>
+          <select value={exportBackground} onChange={(event) => setExportBackground(event.target.value)} className="flex-1 rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-slate-700 outline-none">
             <option value="#ffffff">White</option>
             <option value="transparent">Transparent</option>
             <option value="#0f172a">Dark</option>
