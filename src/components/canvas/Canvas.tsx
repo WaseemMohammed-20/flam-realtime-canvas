@@ -61,18 +61,26 @@ const Canvas = () => {
     const engine = new CanvasEngine(canvas);
 
     const resizeCanvas = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight - 64;
+      const rect = canvas.getBoundingClientRect();
+      const nextWidth = Math.max(1, Math.floor(rect.width));
+      const nextHeight = Math.max(1, Math.floor(rect.height));
+
+      if (canvas.width !== nextWidth || canvas.height !== nextHeight) {
+        canvas.width = nextWidth;
+        canvas.height = nextHeight;
+      }
 
       redraw();
     };
 
     const getPoint = (e: MouseEvent): Point => {
       const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
 
       return {
-        x: e.clientX - rect.left,
-        y: e.clientY - rect.top,
+        x: (e.clientX - rect.left) * scaleX,
+        y: (e.clientY - rect.top) * scaleY,
       };
     };
 
@@ -413,10 +421,17 @@ const Canvas = () => {
   }, [collaboration.isConnected, collaboration.roomId, collaboration.version, selectedShapeId, shapes]);
 
   return (
-    <main className="flex-1 bg-slate-950">
+    <main className="relative flex-1 overflow-hidden bg-slate-950/80">
+      <div className="absolute inset-0 opacity-40 [background-image:linear-gradient(rgba(148,163,184,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,0.08)_1px,transparent_1px)] [background-size:28px_28px]" />
+      <div className="pointer-events-none absolute left-4 top-4 rounded-full border border-white/10 bg-slate-900/70 px-3 py-1.5 text-[11px] uppercase tracking-[0.3em] text-slate-400 shadow-lg backdrop-blur">
+        Live board
+      </div>
+      <div className="pointer-events-none absolute bottom-4 left-4 rounded-2xl border border-white/10 bg-slate-900/70 px-3 py-2 text-sm text-slate-300 shadow-lg backdrop-blur">
+        Tip: Hold space or shift to pan the board.
+      </div>
       <canvas
         ref={canvasRef}
-        className="w-full h-full cursor-crosshair"
+        className="relative h-full w-full cursor-crosshair"
       />
     </main>
   );

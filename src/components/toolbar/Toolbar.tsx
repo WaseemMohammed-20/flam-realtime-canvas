@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import {
   MousePointer2,
   Pencil,
@@ -10,11 +9,15 @@ import {
   Trash2,
   Download,
   Share2,
+  Palette,
+  SlidersHorizontal,
+  Sparkles,
 } from "lucide-react";
 import { useCanvasStore } from "../../store/canvasStore";
 import { exportCanvasAsPdf, exportCanvasAsPng } from "../../utils/export";
 import { connectCollaboration, disconnectCollaboration, sendCursor } from "../../services/collaboration";
 import { useEffect, useState } from "react";
+import { ActionButton, GlassPanel } from "../ui/GlassPanel";
 
 const Toolbar = () => {
   const {
@@ -30,7 +33,6 @@ const Toolbar = () => {
     setSelectedWidth,
     setWidthForSelectedShape,
     undo,
-    redo,
     shapes,
     collaboration,
     setCollaborationRoom,
@@ -101,122 +103,108 @@ const Toolbar = () => {
   ] as const;
 
   return (
-    <div className="absolute left-6 top-24 z-50">
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl shadow-xl p-3 flex flex-col gap-2" onMouseMove={handleCursorMove}>
-        {tools.map((tool) => {
-          const Icon = tool.icon;
-
-          return (
-            <motion.button
-              key={tool.id}
-              whileHover={{ scale: 1.08 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => setActiveTool(tool.id as any)}
-              className={`flex items-center gap-3 px-3 py-2 rounded-xl transition-all ${
-                activeTool === tool.id
-                  ? "bg-indigo-600 text-white"
-                  : "hover:bg-slate-800 text-slate-300"
-              }`}
-            >
-              <Icon size={18} />
-              <span className="text-sm">{tool.label}</span>
-            </motion.button>
-          );
-        })}
-
-        <div className="flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-800/70 px-2 py-2">
-          <input
-            type="color"
-            value={selectedColor}
-            onChange={handleColorChange}
-            className="h-8 w-8 cursor-pointer rounded border-0 bg-transparent p-0"
-            aria-label="Choose color"
-          />
-          <span className="text-xs text-slate-300">Color</span>
+    <div className="absolute left-4 top-24 z-50 w-[290px] sm:left-6">
+      <GlassPanel className="flex flex-col gap-3 p-3 shadow-[0_30px_80px_rgba(2,8,23,0.5)]" onMouseMove={handleCursorMove}>
+        <div className="flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-3 py-2">
+          <Sparkles size={16} className="text-blue-300" />
+          <div>
+            <p className="text-sm font-semibold text-slate-100">Tools</p>
+            <p className="text-[11px] text-slate-400">Precision drawing controls</p>
+          </div>
         </div>
 
-        <label className="flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-800/70 px-2 py-2 text-xs text-slate-300">
-          <span>Width</span>
-          <select
-            value={selectedWidth}
-            onChange={handleWidthChange}
-            className="rounded bg-slate-900 px-2 py-1 text-slate-100"
-          >
-            {[1, 2, 4, 6, 8, 10].map((width) => (
-              <option key={width} value={width}>
-                {width}
-              </option>
-            ))}
-          </select>
-        </label>
+        <div className="grid grid-cols-2 gap-2">
+          {tools.map((tool) => {
+            const Icon = tool.icon;
 
-        <label className="flex flex-col gap-1 rounded-xl border border-slate-800 bg-slate-800/70 px-2 py-2 text-xs text-slate-300">
-          <span>Room</span>
-          <input value={roomId} onChange={(event) => setRoomId(event.target.value)} className="rounded bg-slate-900 px-2 py-1 text-slate-100" />
-        </label>
+            return (
+              <ActionButton
+                key={tool.id}
+                active={activeTool === tool.id}
+                tone={activeTool === tool.id ? "primary" : "ghost"}
+                onClick={() => setActiveTool(tool.id as any)}
+                className="justify-start px-3 py-2.5"
+              >
+                <Icon size={16} />
+                <span className="text-sm">{tool.label}</span>
+              </ActionButton>
+            );
+          })}
+        </div>
 
-        <label className="flex flex-col gap-1 rounded-xl border border-slate-800 bg-slate-800/70 px-2 py-2 text-xs text-slate-300">
-          <span>Name</span>
-          <input value={userName} onChange={(event) => setUserName(event.target.value)} className="rounded bg-slate-900 px-2 py-1 text-slate-100" />
-        </label>
+        <div className="rounded-2xl border border-white/10 bg-slate-950/50 p-3">
+          <div className="mb-2 flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-slate-400">
+            <Palette size={14} />
+            Style
+          </div>
+          <div className="flex items-center gap-2">
+            <input
+              type="color"
+              value={selectedColor}
+              onChange={handleColorChange}
+              className="h-9 w-9 cursor-pointer rounded-xl border border-white/10 bg-transparent p-0"
+              aria-label="Choose color"
+            />
+            <label className="flex flex-1 items-center gap-2 rounded-xl border border-white/10 bg-slate-900/70 px-2 py-2 text-xs text-slate-300">
+              <SlidersHorizontal size={14} />
+              <select
+                value={selectedWidth}
+                onChange={handleWidthChange}
+                className="w-full rounded-lg bg-transparent px-1 py-1 text-slate-100 outline-none"
+              >
+                {[1, 2, 4, 6, 8, 10].map((width) => (
+                  <option key={width} value={width} className="bg-slate-900 text-slate-100">
+                    {width}px
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+        </div>
 
-        <button onClick={handleCollaborationToggle} className="flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-3 py-2 text-sm text-white hover:bg-emerald-500">
-          <Share2 size={16} />
-          {collaboration.isConnected ? "Disconnect" : collaboration.isConnecting ? "Connecting..." : "Connect"}
-        </button>
+        <div className="space-y-2 rounded-2xl border border-white/10 bg-slate-950/50 p-3 text-xs text-slate-300">
+          <label className="flex flex-col gap-1">
+            <span className="text-[11px] uppercase tracking-[0.24em] text-slate-500">Room</span>
+            <input value={roomId} onChange={(event) => setRoomId(event.target.value)} className="rounded-xl border border-white/10 bg-slate-900/80 px-2.5 py-2 text-slate-100 outline-none" />
+          </label>
+          <label className="flex flex-col gap-1">
+            <span className="text-[11px] uppercase tracking-[0.24em] text-slate-500">Name</span>
+            <input value={userName} onChange={(event) => setUserName(event.target.value)} className="rounded-xl border border-white/10 bg-slate-900/80 px-2.5 py-2 text-slate-100 outline-none" />
+          </label>
+        </div>
 
-        <label className="flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-800/70 px-2 py-2 text-xs text-slate-300">
-          <span>Bg</span>
-          <select value={exportBackground} onChange={(event) => setExportBackground(event.target.value)} className="rounded bg-slate-900 px-2 py-1 text-slate-100">
+        <div className="grid grid-cols-2 gap-2">
+          <ActionButton onClick={handleCollaborationToggle} tone="success" className="justify-center px-3 py-2.5">
+            <Share2 size={15} />
+            {collaboration.isConnected ? "Disconnect" : collaboration.isConnecting ? "Connecting" : "Connect"}
+          </ActionButton>
+          <ActionButton tone="primary" onClick={() => handleExport("png")} className="justify-center px-3 py-2.5">
+            <Download size={15} />
+            PNG
+          </ActionButton>
+          <ActionButton tone="ghost" onClick={() => handleExport("pdf")} className="justify-center px-3 py-2.5">
+            <Download size={15} />
+            PDF
+          </ActionButton>
+          <ActionButton tone="ghost" onClick={undo} className="justify-center px-3 py-2.5">
+            Undo
+          </ActionButton>
+        </div>
+
+        <div className="flex items-center gap-2 rounded-2xl border border-white/10 bg-slate-950/50 px-3 py-2 text-xs text-slate-300">
+          <span className="text-slate-400">Background</span>
+          <select value={exportBackground} onChange={(event) => setExportBackground(event.target.value)} className="flex-1 rounded-lg border border-white/10 bg-slate-900/80 px-2 py-1 text-slate-100 outline-none">
             <option value="#ffffff">White</option>
             <option value="transparent">Transparent</option>
             <option value="#0f172a">Dark</option>
           </select>
-        </label>
+        </div>
 
-        <button onClick={() => handleExport("png")} className="flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-3 py-2 text-sm text-white hover:bg-indigo-500">
-          <Download size={16} />
-          Export PNG
-        </button>
-
-        <button onClick={() => handleExport("pdf")} className="flex items-center justify-center gap-2 rounded-xl bg-fuchsia-600 px-3 py-2 text-sm text-white hover:bg-fuchsia-500">
-          <Download size={16} />
-          Export PDF
-        </button>
-
-        <motion.button
-          whileHover={{ scale: 1.08 }}
-          whileTap={{ scale: 0.95 }}
-          onClick={undo}
-          className="flex items-center gap-3 px-3 py-2 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700"
-        >
-          <span className="text-sm">Undo</span>
-        </motion.button>
-
-        <motion.button
-          whileHover={{ scale: 1.08 }}
-          whileTap={{ scale: 0.95 }}
-          onClick={redo}
-          className="flex items-center gap-3 px-3 py-2 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700"
-        >
-          <span className="text-sm">Redo</span>
-        </motion.button>
-
-        <motion.button
-          whileHover={{ scale: 1.08 }}
-          whileTap={{ scale: 0.95 }}
-          onClick={handleDelete}
-          disabled={!selectedShapeId}
-          className={`flex items-center gap-3 px-3 py-2 rounded-xl transition-all ${
-            selectedShapeId
-              ? "bg-rose-600 text-white hover:bg-rose-700"
-              : "bg-slate-800 text-slate-500 cursor-not-allowed"
-          }`}
-        >
-          <Trash2 size={18} />
-          <span className="text-sm">Delete</span>
-        </motion.button>
-      </div>
+        <ActionButton onClick={handleDelete} tone="danger" className="justify-center px-3 py-2.5" disabled={!selectedShapeId}>
+          <Trash2 size={15} />
+          Delete selected
+        </ActionButton>
+      </GlassPanel>
     </div>
   );
 };
